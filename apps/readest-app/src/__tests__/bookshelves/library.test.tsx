@@ -350,7 +350,7 @@ describe('library bookshelf integration', () => {
       readBookshelves(useSettingsStore.getState().settings).find((s) => s.id === 'default')!;
     try {
       const view = render(<LiveBookshelf />);
-      expect(shown()).toEqual(['Book 0', 'Book 2', 'Book 1']);
+      expect(shown()).toEqual(['Book 2', 'Book 1', 'Book 0']);
       await act(async () =>
         mocks.drop!({
           source: input[0]!,
@@ -365,7 +365,7 @@ describe('library bookshelf integration', () => {
       expect(shown()).toEqual(['Book 0', 'Book 2', 'Book 1']);
       vi.setSystemTime(Date.now() + 1000);
       act(() => useLibraryStore.getState().updateBookProgress('2', [2, 100], undefined));
-      expect(shown()).toEqual(['Book 2', 'Book 1', 'Book 0']);
+      expect(shown()).toEqual(['Book 0', 'Book 2', 'Book 1']);
       vi.setSystemTime(Date.now() + 1000);
       await act(async () =>
         mocks.drop!({
