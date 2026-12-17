@@ -57,17 +57,16 @@ export const renameBookshelfGroupOrder = (
 export const orderBookshelfItems = <T extends Book | BooksGroup>(
   items: T[],
   order: string[] = [],
-  orderedAt?: number,
+  _orderedAt?: number,
 ) => {
+  // In custom mode, the saved order is authoritative. Reading a book updates
+  // updatedAt, but must never move that item ahead of the user's manual order.
   const ranks = new Map(order.map((id, index) => [id, index]));
-  return [...items].sort((a, b) => {
-    const recentA = orderedAt !== undefined && a.updatedAt > orderedAt;
-    const recentB = orderedAt !== undefined && b.updatedAt > orderedAt;
-    if (recentA || recentB) return Number(recentB) - Number(recentA) || b.updatedAt - a.updatedAt;
-    return (
-      (ranks.get(bookshelfItemId(a)) ?? Infinity) - (ranks.get(bookshelfItemId(b)) ?? Infinity)
-    );
-  });
+  return [...items].sort(
+    (a, b) =>
+      (ranks.get(bookshelfItemId(a)) ?? Infinity) -
+      (ranks.get(bookshelfItemId(b)) ?? Infinity),
+  );
 };
 
 export const mergeBookshelfVisibleOrder = (
